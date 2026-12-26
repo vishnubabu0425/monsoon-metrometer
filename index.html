@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONSOON MANOMETER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="hud-header">
+      <div class="brand">
+        <div class="brand-badge">LOGIC · EASY</div>
+        <h1>MONSOON MANOMETER</h1>
+        <p class="subtitle">Balance the terrace sluice gates to prevent pressure blowouts.</p>
+      </div>
+      <div class="hud-controls">
+        <button id="soundBtn" class="btn btn-ghost" type="button" title="Toggle Sound">🔊 Sound On</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button">↺ Reset</button>
+      </div>
+    </header>
+
+    <section class="level-bar">
+      <div class="level-info">
+        <span id="levelTag" class="pill">Level 1 / 5</span>
+        <strong id="levelTitle">First Drizzle</strong>
+        <span id="levelHint" class="hint"></span>
+      </div>
+      <div id="levelDots" class="level-dots" aria-label="Level selector"></div>
+    </section>
+
+    <main class="board-wrap">
+      <div class="legend">
+        <span><i class="dot safe"></i> Safe Zone</span>
+        <span><i class="dot warn"></i> Warning</span>
+        <span><i class="dot danger"></i> Blowout Limit</span>
+        <span class="legend-sep">|</span>
+        <span>Click any <strong>Sluice Gate</strong> to cycle: <code>CLOSED</code> → <code>HALF</code> → <code>OPEN</code></span>
+      </div>
+
+      <div id="board" class="board">
+        <svg id="pipesSvg" class="pipes-svg" viewBox="0 0 900 500" preserveAspectRatio="none"></svg>
+        <div id="nodesLayer" class="nodes-layer"></div>
+        <div id="gatesLayer" class="gates-layer"></div>
+      </div>
+
+      <div class="action-bar">
+        <div class="status-box">
+          <div class="status-label">SYSTEM STATUS</div>
+          <div id="statusText" class="status-text safe">Ready — adjust sluices, then run surge</div>
+        </div>
+        <div class="action-buttons">
+          <button id="runBtn" class="btn btn-primary" type="button">▶ Release Monsoon Surge</button>
+          <button id="nextBtn" class="btn btn-success hidden" type="button">Next Level →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
